@@ -1,79 +1,126 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="LEGO Designer - your personal LEGO collection and wishlist">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>LEGO Designer</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#182638;--muted:#a8b6c8;--blue:#4e8cff;--green:#38cda5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 16px 40px}
-header{max-width:900px;margin:auto}h1{font-size:clamp(28px,7vw,42px);margin:0;letter-spacing:.2px}.tag{color:var(--muted);letter-spacing:2px;font-size:12px;margin:8px 0 26px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat,.panel,.tabs{background:var(--panel);border-radius:20px;padding:16px}.stat strong{display:block;font-size:28px}.stat span{color:var(--muted);font-size:13px}
-.tabs{display:flex;gap:6px;margin:18px 0 22px;padding:7px}.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:12px 4px;border-radius:14px;font-weight:700;font-size:14px}.tabs button.active{background:var(--blue);color:white}
-main{max-width:900px;margin:auto}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{font-size:21px;margin:0 0 14px}.btn{border:0;border-radius:12px;background:var(--blue);color:white;font-weight:700;padding:11px 14px}.btn.secondary{background:#2a3a50}.form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 18px}.form input{min-width:0;background:#0e1929;border:1px solid #34465e;border-radius:11px;color:white;padding:12px;font:inherit}.form button{grid-column:1/-1}
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #2c3a4c}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:4px}.empty{color:var(--muted);padding:16px 0}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{font-size:12px;padding:8px 10px}.note{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.5}
-@media(max-width:420px){.stat{padding:12px}.stat strong{font-size:24px}.stat span{font-size:11px}.tabs button{font-size:12px}.form{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17243b">
+  <title>LEGO Designer</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f3f5f9;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}
+    header{background:#17243b;color:white;padding:22px 18px 18px}header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d4deee;font-size:14px}
+    main{max-width:760px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}.stat,.panel,.item{background:white;border-radius:14px;padding:14px;box-shadow:0 2px 10px #17243b0c}.stat strong{display:block;font-size:25px}.stat span,.muted{color:#657086;font-size:13px}
+    nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}nav button{border:0;border-radius:10px;padding:11px 4px;background:#e2e7ef;color:#26344c;font-weight:650;font-size:13px}nav button.active{background:#2458ad;color:white}
+    h2{font-size:20px;margin:0 0 12px}.stack{display:grid;gap:10px}.field{display:grid;gap:5px}.field label{font-size:13px;font-weight:650;color:#45516a}input,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:9px;background:white;color:#172033}button.primary{border:0;border-radius:10px;padding:12px 15px;background:#2458ad;color:white;font-weight:700}button.secondary{border:1px solid #cbd3e0;border-radius:9px;padding:9px 12px;background:white;color:#24334c}button.danger{border:0;background:#fff0f0;color:#a52c2c;border-radius:8px;padding:8px 10px}
+    .item{display:flex;align-items:center;gap:10px}.item .details{flex:1;min-width:0}.item strong{display:block;overflow-wrap:anywhere}.shopgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shopgrid a{display:block;text-align:center;text-decoration:none;border:1px solid #cbd3e0;background:white;color:#24334c;border-radius:10px;padding:12px;font-weight:650}.empty{padding:20px;text-align:center;background:#f7f8fb;border-radius:12px;color:#657086}
+    .overlay{position:fixed;inset:0;background:#101827b8;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.overlay.show{display:flex}.dialog{background:white;border-radius:18px;padding:20px;width:min(100%,430px);max-height:90vh;overflow:auto}.dialog h2{margin-bottom:6px}.dialog p{margin:0 0 16px;color:#657086;font-size:14px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.small{font-size:12px;color:#657086;margin-top:10px}
+    @media(min-width:600px){main{padding:22px}.shopgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
 </head>
 <body>
-<header>
-  <h1>🧱 LEGO Designer</h1>
-  <div class="tag">YOUR COLLECTION. YOUR NEXT BUILD.</div>
-  <div class="stats">
-    <div class="stat"><strong id="ownedCount">0</strong><span>Sets owned</span></div>
-    <div class="stat"><strong id="pieceCount">0</strong><span>Total pieces</span></div>
-    <div class="stat"><strong id="wishCount">0</strong><span>Wishlist</span></div>
-  </div>
-  <nav class="tabs" aria-label="App sections">
-    <button class="active" data-tab="collection">Collection</button>
-    <button data-tab="wishlist">Wishlist</button>
-    <button data-tab="deals">Deals</button>
-    <button data-tab="stats">Stats</button>
-  </nav>
-</header>
-<main id="content"></main>
-<footer class="note">Personal LEGO collection tool · Independent fan project, not affiliated with the LEGO Group. Your entries are saved in this browser on this device.</footer>
+<header><div class="topline"><h1>🧱 LEGO Designer</h1><button class="secondary" id="settingsBtn" type="button">⚙️ Settings</button></div><p id="tagline">Your LEGO collection, wishlist and shop searches</p></header>
+<main>
+  <section class="stats"><div class="stat"><strong id="setCount">0</strong><span>Sets owned</span></div><div class="stat"><strong id="pieceCount">0</strong><span>Total pieces</span></div></section>
+  <nav aria-label="Main sections"><button class="active" type="button" data-tab="collection">Collection</button><button type="button" data-tab="wishlist">Wishlist</button><button type="button" data-tab="deals">Deals</button><button type="button" data-tab="stats">Stats</button></nav>
+  <section id="view" class="panel" aria-live="polite"></section>
+</main>
+<div class="overlay" id="setupOverlay" role="dialog" aria-modal="true" aria-labelledby="setupTitle"><div class="dialog">
+  <h2 id="setupTitle">Welcome to LEGO Designer! 🌍</h2><p>Choose your country and language to set up your app. You can change these later in Settings.</p>
+  <form id="setupForm" class="stack">
+    <div class="field"><label for="country">Your country</label><select id="country" required></select></div>
+    <div class="field"><label for="language">Your language</label><select id="language" required></select></div>
+    <button class="primary" type="submit">Save and continue</button>
+  </form>
+</div></div>
 <script>
-const KEY='lego-designer-data-v1';
-let data=JSON.parse(localStorage.getItem(KEY)||'{"collection":[],"wishlist":[]}');
-let tab='collection';
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function totals(){
- $('ownedCount').textContent=data.collection.length;
- $('pieceCount').textContent=data.collection.reduce((n,x)=>n+(Number(x.pieces)||0),0).toLocaleString();
- $('wishCount').textContent=data.wishlist.length;
-}
-function row(x,type,i){
- return `<div class="item"><div><b>${esc(x.name)}</b><small>${x.set?`Set #${esc(x.set)} · `:''}${type==='collection'?`${Number(x.pieces)||0} pieces`: 'On your wishlist'}</small></div><div class="actions"><button class="btn secondary" onclick="removeItem('${type}',${i})">Remove</button></div></div>`;
-}
-function removeItem(type,i){data[type].splice(i,1);save()}
-function render(){
- totals();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
- const c=$('content');
- if(tab==='collection'){
- c.innerHTML=`<div class="section-head"><h2>My collection</h2></div>
- <form class="form" id="addForm"><input name="name" placeholder="Set name" required><input name="set" placeholder="Set number (optional)"><input name="pieces" type="number" min="0" placeholder="Piece count" required><button class="btn">Add set</button></form>
- <div class="panel">${data.collection.length?data.collection.map((x,i)=>row(x,'collection',i)).join(''):'<div class="empty">No sets added yet. Add your first LEGO set above!</div>'}</div>`;
- $('addForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.collection.push({name:f.get('name').trim(),set:f.get('set').trim(),pieces:Number(f.get('pieces'))||0});save()};
- } else if(tab==='wishlist'){
- c.innerHTML=`<h2>My wishlist</h2><form class="form" id="wishForm"><input name="name" placeholder="LEGO set you want" required><input name="set" placeholder="Set number (optional)"><button class="btn">Add to wishlist</button></form><div class="panel">${data.wishlist.length?data.wishlist.map((x,i)=>row(x,'wishlist',i)).join(''):'<div class="empty">Your wishlist is empty. Add a set you'd love to own!</div>'}</div>`;
- $('wishForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.wishlist.push({name:f.get('name').trim(),set:f.get('set').trim()});save()};
- } else if(tab==='deals'){
- c.innerHTML=`<h2>Find LEGO deals</h2><div class="panel"><p style="color:var(--muted);margin-top:0">Search marketplaces for a set. Prices and availability are shown by the marketplace and may change.</p><form class="form" id="dealForm"><input name="query" placeholder="Set name or number" required><button class="btn">Search Amazon and eBay</button></form></div>`;
- $('dealForm').onsubmit=e=>{e.preventDefault();let q=encodeURIComponent(new FormData(e.target).get('query'));window.open('https://www.amazon.co.uk/s?k=lego+'+q,'_blank');window.open('https://www.ebay.co.uk/sch/i.html?_nkw=lego+'+q,'_blank')};
- } else {
- const pieces=data.collection.reduce((n,x)=>n+(Number(x.pieces)||0),0);
- c.innerHTML=`<h2>Your stats</h2><div class="panel"><div class="item"><b>Sets owned</b><b>${data.collection.length}</b></div><div class="item"><b>Total pieces</b><b>${pieces.toLocaleString()}</b></div><div class="item"><b>Wishlist sets</b><b>${data.wishlist.length}</b></div></div>`;
- }
-}
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const countries=[
+    ['United Kingdom','GBP','£','amazon.co.uk','ebay.co.uk'],
+    ['United States','USD','$','amazon.com','ebay.com'],
+    ['Ireland','EUR','€','amazon.co.uk','ebay.ie'],
+    ['Canada','CAD','$','amazon.ca','ebay.ca'],
+    ['Australia','AUD','$','amazon.com.au','ebay.com.au'],
+    ['Germany','EUR','€','amazon.de','ebay.de'],
+    ['France','EUR','€','amazon.fr','ebay.fr'],
+    ['Spain','EUR','€','amazon.es','ebay.es'],
+    ['Italy','EUR','€','amazon.it','ebay.it'],
+    ['Netherlands','EUR','€','amazon.nl','ebay.nl'],
+    ['Poland','PLN','zł','amazon.pl','ebay.pl'],
+    ['Other','GBP','£','amazon.co.uk','ebay.co.uk']
+  ];
+  const languages=['English','French','German','Spanish','Italian','Dutch','Polish','Portuguese'];
+  const shops=['Amazon','eBay','Smyths Toys','Argos','Very','John Lewis'];
+  const defaults={settings:null,sets:[],wishlist:[]};
+  function read(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch(error){return fallback}}
+  let settings=read('ld_settings',defaults.settings);
+  let sets=read('ld_sets',defaults.sets); if(!Array.isArray(sets))sets=[];
+  let wishlist=read('ld_wishlist',defaults.wishlist); if(!Array.isArray(wishlist))wishlist=[];
+  let tab='collection';
+  const countrySelect=$('country'),languageSelect=$('language');
+  countries.forEach(c=>{const option=document.createElement('option');option.value=c[0];option.textContent=c[0];countrySelect.append(option)});
+  languages.forEach(language=>{const option=document.createElement('option');option.value=language;option.textContent=language;languageSelect.append(option)});
+  function selectedCountry(){return countries.find(c=>c[0]===(settings?.country||'United Kingdom'))||countries[0]}
+  function save(){try{localStorage.setItem('ld_settings',JSON.stringify(settings));localStorage.setItem('ld_sets',JSON.stringify(sets));localStorage.setItem('ld_wishlist',JSON.stringify(wishlist));return true}catch(error){alert('Your browser could not save the changes. Check that device storage is available.');return false}}
+  function esc(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+  function shopLinks(term,country){
+    const q=encodeURIComponent((term||'LEGO').trim()||'LEGO');
+    if(country[0]==='United Kingdom')return [
+      `https://www.amazon.co.uk/s?k=${q}`,`https://www.ebay.co.uk/sch/i.html?_nkw=${q}`,
+      `https://www.smythstoys.com/uk/en-gb/search?text=${q}`,`https://www.argos.co.uk/search/${q}/`,
+      `https://www.very.co.uk/search/lego.e?search=${q}`,`https://www.johnlewis.com/search?search-term=${q}`
+    ];
+    return [`https://www.${country[3]}/s?k=${q}`,`https://www.${country[4]}/sch/i.html?_nkw=${q}`,
+      `https://www.google.com/search?q=${encodeURIComponent(term+' LEGO Smyths Toys '+country[0])}`,
+      `https://www.google.com/search?q=${encodeURIComponent(term+' LEGO Argos '+country[0])}`,
+      `https://www.google.com/search?q=${encodeURIComponent(term+' LEGO Very '+country[0])}`,
+      `https://www.google.com/search?q=${encodeURIComponent(term+' LEGO John Lewis '+country[0])}`];
+  }
+  function updateStats(){
+    $('setCount').textContent=sets.length;
+    $('pieceCount').textContent=sets.reduce((total,set)=>total+(Number(set.pieces)||0),0).toLocaleString();
+  }
+  function renderCollection(v){
+    v.innerHTML=`<h2>My collection</h2><form id="addSet" class="stack"><div class="field"><label for="setName">Set name</label><input id="setName" placeholder="e.g. Millennium Falcon" required></div><div class="field"><label for="setNumber">Set number (optional)</label><input id="setNumber" placeholder="e.g. 75192"></div><div class="field"><label for="setPieces">Number of pieces</label><input id="setPieces" type="number" min="1" step="1" placeholder="e.g. 7541" required></div><button class="primary" type="submit">＋ Add to collection</button></form><div style="height:14px"></div><div id="setList" class="stack"></div>`;
+    $('addSet').addEventListener('submit',event=>{event.preventDefault();const name=$('setName').value.trim(),pieces=Number($('setPieces').value);if(!name||!Number.isInteger(pieces)||pieces<1)return;sets.push({name,number:$('setNumber').value.trim(),pieces});if(save())render()});
+    const list=$('setList');
+    if(!sets.length)list.innerHTML='<div class="empty">Your collection is empty. Add your first set above!</div>';
+    else sets.forEach((set,index)=>{const element=document.createElement('div');element.className='item';element.innerHTML=`<div class="details"><strong>${esc(set.name)}</strong><span class="muted">${set.number?'Set '+esc(set.number)+' · ':''}${(Number(set.pieces)||0).toLocaleString()} pieces</span></div><button class="danger" type="button" data-remove-set="${index}">Remove</button>`;list.append(element)});
+  }
+  function renderWishlist(v){
+    v.innerHTML=`<h2>My wishlist ⭐</h2><form id="addWish" class="stack"><div class="field"><label for="wishName">LEGO set you want</label><input id="wishName" placeholder="e.g. LEGO Technic car" required></div><button class="primary" type="submit">＋ Add to wishlist</button></form><div style="height:14px"></div><div id="wishList" class="stack"></div>`;
+    $('addWish').addEventListener('submit',event=>{event.preventDefault();const name=$('wishName').value.trim();if(name){wishlist.push(name);if(save())render()}});
+    const list=$('wishList');
+    if(!wishlist.length)list.innerHTML='<div class="empty">Your wishlist is empty. Add sets you would like!</div>';
+    else wishlist.forEach((name,index)=>{const element=document.createElement('div');element.className='item';element.innerHTML=`<div class="details"><strong>${esc(name)}</strong></div><button class="danger" type="button" data-remove-wish="${index}">Remove</button>`;list.append(element)});
+  }
+  function renderDeals(v){
+    v.innerHTML=`<h2>Find LEGO deals 🛍️</h2><form id="dealForm" class="stack"><div class="field"><label for="dealSearch">What LEGO set are you looking for?</label><input id="dealSearch" value="LEGO Star Wars" placeholder="Set name or number"></div><button class="primary" type="submit">Search all 6 shops</button></form><p class="muted">Or search one shop:</p><div class="shopgrid" id="shopGrid"></div><p class="small">Searches open the shops' websites. Prices and availability are not automatically tracked by this app.</p>`;
+    const input=$('dealSearch'),grid=$('shopGrid');
+    function updateShopLinks(){const links=shopLinks(input.value,selectedCountry());grid.innerHTML='';shops.forEach((shop,index)=>{const link=document.createElement('a');link.href=links[index];link.target='_blank';link.rel='noopener noreferrer';link.textContent=shop;grid.append(link)})}
+    input.addEventListener('input',updateShopLinks);updateShopLinks();
+    $('dealForm').addEventListener('submit',event=>{event.preventDefault();const term=input.value.trim()||'LEGO';const query=selectedCountry()[0]==='United Kingdom'?`LEGO ${term} (site:amazon.co.uk OR site:ebay.co.uk OR site:smythstoys.com OR site:argos.co.uk OR site:very.co.uk OR site:johnlewis.com)`:`LEGO ${term} ${selectedCountry()[0]} shops`;window.location.href='https://www.google.com/search?q='+encodeURIComponent(query)});
+  }
+  function renderStats(v){const pieces=sets.reduce((total,set)=>total+(Number(set.pieces)||0),0);v.innerHTML=`<h2>My LEGO stats 📊</h2><div class="stats"><div class="stat"><strong>${sets.length}</strong><span>Sets owned</span></div><div class="stat"><strong>${pieces.toLocaleString()}</strong><span>Total pieces</span></div><div class="stat"><strong>${wishlist.length}</strong><span>Wishlist sets</span></div><div class="stat"><strong>${esc(settings?.country||'United Kingdom')}</strong><span>Country</span></div></div><p class="muted">Your collection and wishlist are saved in this browser on this device.</p>`}
+  function render(){
+    updateStats();document.querySelectorAll('nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===tab));
+    const view=$('view');
+    if(tab==='collection')renderCollection(view);else if(tab==='wishlist')renderWishlist(view);else if(tab==='deals')renderDeals(view);else renderStats(view);
+  }
+  function showSetup(){countrySelect.value=settings?.country||'United Kingdom';languageSelect.value=settings?.language||'English';$('setupOverlay').classList.add('show')}
+  $('setupForm').addEventListener('submit',event=>{event.preventDefault();settings={country:countrySelect.value,language:languageSelect.value};if(save()){$('setupOverlay').classList.remove('show');render()}});
+  $('settingsBtn').addEventListener('click',showSetup);
+  document.querySelector('nav').addEventListener('click',event=>{const button=event.target.closest('button[data-tab]');if(!button)return;tab=button.dataset.tab;render()});
+  $('view').addEventListener('click',event=>{const removeSet=event.target.closest('[data-remove-set]');if(removeSet){sets.splice(Number(removeSet.dataset.removeSet),1);if(save())render();return}const removeWish=event.target.closest('[data-remove-wish]');if(removeWish){wishlist.splice(Number(removeWish.dataset.removeWish),1);if(save())render()}});
+  if(!settings||!settings.country||!settings.language)showSetup();
+  render();
+  // Remove the old site's service worker/cache so it cannot keep showing an outdated frozen page.
+  if(location.protocol.startsWith('http')&&'serviceWorker'in navigator){
+    navigator.serviceWorker.getRegistrations().then(registrations=>Promise.all(registrations.map(registration=>registration.unregister()))).catch(()=>{});
+    if('caches'in window)caches.keys().then(keys=>Promise.all(keys.map(key=>caches.delete(key)))).catch(()=>{});
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>
